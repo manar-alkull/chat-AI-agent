@@ -1,0 +1,6 @@
+﻿class ActivityRecord(BaseModel):
+    activity: str = Field(description="The activity performed (e.g., 'workout', 'food', 'work', ...)")
+    unit: str = Field(description="The unit of measurement for the amount (e.g., 'hours', 'calories', ...)")
+    amount: float = Field(description="A numeric value representing the quantity or magnitude associated with the activity (e.g., distance, time spent, or count)")
+    date: date = Field(description="The calendar date on which the activity occurred, in ISO 8601 format (e.g., '2025-10-25').")
+    time: enum = Field(description="The time in the day. one of the values (morning, noon, afternoon, night, midnight")
