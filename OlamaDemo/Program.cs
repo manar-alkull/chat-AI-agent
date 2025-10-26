@@ -6,11 +6,18 @@ using System.IO;
 using System.Threading.Tasks;
 
 
-Console.WriteLine("Hello, World!");
-await Program.Chat();
+string ollamaURL = "http://localhost:11434";
+string ollamaModel = "gemma3:4b";
+
+Console.WriteLine($"Working with model: "+ollamaModel);
+Console.WriteLine($"Ollama URL: "+ ollamaURL);
+Console.WriteLine($"Start talking to the bot:");
+
+await Program.Chat(ollamaURL, ollamaModel);
 
 partial class Program
 {
+/*
     static async Task Main()
     {
         var ollama = new OllamaApiClient("http://localhost:11434");
@@ -20,10 +27,10 @@ partial class Program
             Console.Write(stream.Response);
 
     }
-
-    static async Task Chat()
+*/
+    static async Task Chat(string ollamaClientURL, string modelName)
     {
-        var ollama = new OllamaApiClient("http://localhost:11434");
+        var ollama = new OllamaApiClient(ollamaClientURL);
         ollama.SelectedModel = "gemma3:4b"; // or mistral, phi, etc.
 
         // messages including their roles and tool calls will automatically be tracked within the chat object
